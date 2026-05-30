@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Туристичне агентство "Mandry Svitom"</title>
+</head>
+<body>
+
+  <h1 class="visually-hidden">Туристичне агентство "Mandry Svitom"</h1>
+
+  <header>
+    <a href="#" class="logo" aria-label="Головна сторінка Mandry Svitom">
+      🌍 Mandry Svitom
+    </a>
+    <p class="header-tagline">Ваш надійний провідник у світі неймовірних пригод</p>
+  </header>
+
+  <nav aria-label="Головне меню сайту">
+    <ul>
+      <li><a href="#about">Про агентство</a></li>
+      <li><a href="#tour-filter" aria-current="page">Фільтр турів</a></li>
+      <li><a href="#gallery">Галерея</a></li>
+    </ul>
+  </nav>
+
+  <div class="grid-container">
+    <main class="page-content">
+
+      <section id="about">
+        <h2>Про наше туристичне агентство</h2>
+        <p>
+          Вітаємо у <strong>"Mandry Svitom"</strong> — вашому надійному провіднику
+          у світі неймовірних пригод та комфортного відпочинку! Ми працюємо на ринку
+          туристичних послуг уже понад десять років. Наша місія — дарувати клієнтам
+          <em>виключно позитивні емоції</em> та створювати подорожі, які залишаються
+          у пам'яті на все життя.
+        </p>
+        <dl>
+          <dt>Гарячий тур (Last-minute tour)</dt>
+          <dd>Путівка, що реалізується за зниженою ціною у зв'язку з наближенням дати вильоту.</dd>
+          <dt>All Inclusive (Все включено)</dt>
+          <dd>Система обслуговування у готелях з безкоштовним харчуванням та напоями.</dd>
+          <dt>Трансфер</dt>
+          <dd>Заздалегідь замовлена послуга перевезення від аеропорту до готелю.</dd>
+        </dl>
+      </section>
+
+      <section id="tour-filter">
+        <h2>Фільтр турів</h2>
+        <p>Оберіть напрямок та вкажіть максимальну ціну — ми знайдемо тури, що вам підходять.</p>
+
+        <div id="filter-controls">
+
+          <div class="filter-group">
+            <label for="direction-select">Напрямок:</label>
+            <select id="direction-select">
+              <option value="all">Усі напрямки</option>
+              <option value="Єгипет">Єгипет</option>
+              <option value="Туреччина">Туреччина</option>
+              <option value="Іспанія">Іспанія</option>
+              <option value="Індонезія">Індонезія (Балі)</option>
+              <option value="Франція">Франція</option>
+              <option value="Швейцарія">Швейцарія</option>
+              <option value="Японія">Японія</option>
+              <option value="ОАЕ">ОАЕ</option>
+            </select>
+            <span id="direction-error" class="error-msg" aria-live="polite"></span>
+          </div>
+
+          <div class="filter-group">
+            <label for="price-range">
+              Максимальна ціна: <strong id="price-display">100 000 грн</strong>
+            </label>
+            <input
+              type="range"
+              id="price-range"
+              min="5000"
+              max="100000"
+              step="1000"
+              value="100000"
+              aria-label="Максимальна ціна туру"
+            >
+            <div class="range-labels" role="presentation">
+              <span>5 000 грн</span>
+              <span>100 000 грн</span>
+            </div>
+          </div>
+
+          <button type="button" id="reset-btn">↺ Скинути фільтри</button>
+        </div>
+
+        <p id="results-counter" aria-live="polite">
+          Знайдено турів: <strong id="results-count">0</strong>
+        </p>
+
+        <div id="tour-cards" role="list"></div>
+
+        <p id="no-results-msg" class="no-results hidden" aria-live="polite">
+          😔 За вашими критеріями турів не знайдено. Спробуйте змінити фільтри.
+        </p>
+      </section>
+
+      <section id="gallery">
+        <h2>Галерея наших дивовижних напрямків</h2>
+        <p>Погляньте на дивовижну красу місць, які ви можете відвідати вже найближчим часом.</p>
+        <figure>
+          <img
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80"
+            alt="Тропічний пляж з бірюзовою водою та пальмами"
+            title="Екзотичний пляжний відпочинок"
+          >
+          <figcaption>Мальовничий тропічний пляж — один з наших найпопулярніших напрямків</figcaption>
+        </figure>
+
+        <div class="gallery">
+          <div class="gallery-card"><h3>🏖️ Єгипет</h3><p>Шарм-ель-Шейх — кришталева вода Червоного моря та неймовірний підводний світ.</p></div>
+          <div class="gallery-card"><h3>🌴 Туреччина</h3><p>Анталія — розкішні готелі та білосніжні пляжі Середземномор'я.</p></div>
+          <div class="gallery-card"><h3>🏝️ Іспанія</h3><p>Тенеріфе — вічна весна та неймовірні пейзажі Канарських островів.</p></div>
+          <div class="gallery-card"><h3>🌺 Балі</h3><p>Балі — духовне серце Індонезії з унікальними храмами та рисовими терасами.</p></div>
+          <div class="gallery-card special-card">
+            <h3>✨ Особлива пропозиція</h3>
+            <p>Індивідуальний тур вашої мрії. Розробимо маршрут спеціально для вас!</p>
+            <a href="#tour-filter" class="btn">Підібрати тур</a>
+          </div>
+          <div class="gallery-card"><h3>🗼 Франція</h3><p>Париж — місто кохання та захопливої культури.</p></div>
+          <div class="gallery-card"><h3>🏔️ Швейцарія</h3><p>Альпійські вершини та кристальні озера для любителів гір.</p></div>
+          <div class="gallery-card"><h3>🌸 Японія</h3><p>Токіо та Кіото — де давні традиції поєднуються з сучасністю.</p></div>
+          <div class="gallery-card"><h3>🏜️ ОАЕ</h3><p>Дубай — захмарні хмарочоси та золоті пляжі серед пісків.</p></div>
+        </div>
+      </section>
+
+    </main>
+
+    <aside class="page-sidebar" aria-label="Бічна панель">
+      <section>
+        <h3>🔥 Акція тижня!</h3>
+        <p>Забронюйте тур до кінця тижня та отримайте <strong>знижку 10%</strong> на трансфер!</p>
+        <a href="#tour-filter" class="btn">Забронювати зараз</a>
+      </section>
+      <section>
+        <h3>📞 Контакти</h3>
+        <p><strong>Телефон:</strong> +38 (044) 123-45-67</p>
+        <p><strong>Email:</strong> info@mandrysvitom.ua</p>
+        <p><strong>Графік:</strong> Пн–Пт 9:00–18:00</p>
+      </section>
+      <section>
+        <h3>🌟 Наші переваги</h3>
+        <ul>
+          <li>10+ років досвіду</li>
+          <li>Цілодобова підтримка</li>
+          <li>Гарантія якості</li>
+          <li>Найкращі ціни</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Туристичне агентство "Mandry Svitom". Всі права захищено.</p>
+    <nav class="footer-links" aria-label="Корисні посилання у підвалі">
+      <a href="#about">Про нас</a>
+      <a href="#tour-filter">Тури</a>
+      <a href="#gallery">Галерея</a>
+    </nav>
+  </footer>
+
+  <script>
+    // Блок CDATA дає вказівку HTML-парсеру повністю ігнорувати символи всередині
+    //  <![CDATA[
+    
+    const tours = [
+        { id: 1, name: 'Шарм-ель-Шейх — All Inclusive', direction: 'Єгипет', duration: '7 ночей', price: 12500, description: 'Кришталева вода Червоного моря.', emoji: '🏖️' },
+        { id: 2, name: 'Хургада — пляжний відпочинок', direction: 'Єгипет', duration: '10 ночей', price: 18000, description: 'Спокійний відпочинок для сім\'ї.', emoji: '🌅' },
+        { id: 3, name: 'Анталія — готель 5*', direction: 'Туреччина', duration: '10 ночей', price: 18900, description: 'Розкішний відпочинок 5 зірок.', emoji: '🌴' },
+        { id: 4, name: 'Стамбул — cultural тур', direction: 'Туреччина', duration: '5 ночей', price: 22000, description: 'Мечеті, базари та Босфор.', emoji: '🕌' },
+        { id: 5, name: 'Тенеріфе — Канарські острови', direction: 'Іспанія', duration: '12 ночей', price: 34200, description: 'Вічна весна та вулкан Тейде.', emoji: '🏝️' },
+        { id: 6, name: 'Барселона — міський тур', direction: 'Іспанія', duration: '6 ночей', price: 28500, description: 'Архітектура Каталонії та Гауді.', emoji: '🏛️' },
+        { id: 7, name: 'Балі — острів богів', direction: 'Індонезія', duration: '14 ночей', price: 48000, description: 'Рисові тераси та йога-ретрити.', emoji: '🌺' },
+        { id: 8, name: 'Париж — місто кохання', direction: 'Франція', duration: '7 ночей', price: 52000, description: 'Ейфелева вежа та Лувр.', emoji: '🗼' },
+        { id: 9, name: 'Ніцца — Лазурний берег', direction: 'Франція', duration: '8 ночей', price: 61000, description: 'Елітний курорт з яхтами.', emoji: '⛵' },
+        { id: 10, name: 'Женева — альпійський відпочинок', direction: 'Швейцарія', duration: '7 ночей', price: 75000, description: 'Мальовничі Альпи та озера.', emoji: '🏔️' },
+        { id: 11, name: 'Токіо — технології та традиції', direction: 'Японія', duration: '10 ночей', price: 88000, description: 'Аніме, сакура та неонові вулиці.', emoji: '🌸' },
+        { id: 12, name: 'Дубай — місто майбутнього', direction: 'ОАЕ', duration: '7 ночей', price: 39000, description: 'Бурдж-Халіфа та пустельне сафарі.', emoji: '🏙️' },
+        { id: 13, name: 'Абу-Дабі — розкіш та спокій', direction: 'ОАЕ', duration: '6 ночей', price: 35500, description: 'Мечеть Шейха Заїда та пляжі.', emoji: '🕍' }
+    ];
+
+    const directionSelect   = document.getElementById('direction-select');
+    const priceRange       = document.getElementById('price-range');
+    const priceDisplay     = document.getElementById('price-display');
+    const tourCardsContainer = document.getElementById('tour-cards');
+    const resultsCount     = document.getElementById('results-count');
+    const noResultsMsg     = document.getElementById('no-results-msg');
+    const resetBtn         = document.getElementById('reset-btn');
+    const directionError   = document.getElementById('direction-error');
+
+    function formatPrice(num) {
+        return num.toLocaleString('uk-UA') + ' грн';
+    }
+
+    function filterTours() {
+        const selectedDirection = directionSelect.value;
+        const maxPrice          = parseInt(priceRange.value, 10);
+
+        const filtered = tours.filter(function (tour) {
+            const matchesDirection = selectedDirection === 'all' || tour.direction === selectedDirection;
+            // Використано інверсію оператора, щоб уникнути знаку "<", який ламає HTML
+            const matchesPrice     = !(tour.price > maxPrice);
+            return matchesDirection && matchesPrice;
+        });
+
+        resultsCount.textContent = filtered.length;
+        renderTourCards(filtered);
+
+        if (filtered.length === 0) {
+            noResultsMsg.classList.remove('hidden');
+        } else {
+            noResultsMsg.classList.add('hidden');
+        }
+    }
+
+    function renderTourCards(toursArray) {
+        tourCardsContainer.innerHTML = '';
+
+        toursArray.forEach(function (tour) {
+            const card = document.createElement('article');
+            card.className = 'tour-card';
+            card.setAttribute('data-id', tour.id);
+            card.setAttribute('data-direction', tour.direction);
+
+            const header = document.createElement('div');
+            header.className = 'tour-card__header';
+
+            const emoji = document.createElement('span');
+            emoji.className = 'tour-card__emoji';
+            emoji.textContent = tour.emoji;
+
+            const title = document.createElement('h3');
+            title.className = 'tour-card__title';
+            title.textContent = tour.name;
+
+            header.appendChild(emoji);
+            header.appendChild(title);
+
+            const meta = document.createElement('div');
+            meta.className = 'tour-card__meta';
+
+            const direction = document.createElement('span');
+            direction.className = 'tour-card__tag';
+            direction.textContent = '📍 ' + tour.direction;
+
+            const duration = document.createElement('span');
+            duration.className = 'tour-card__tag';
+            duration.textContent = '🗓️ ' + tour.duration;
+
+            meta.appendChild(direction);
+            meta.appendChild(duration);
+
+            const description = document.createElement('p');
+            description.className = 'tour-card__description';
+            description.textContent = tour.description;
+
+            const footer = document.createElement('div');
+            footer.className = 'tour-card__footer';
+
+            const price = document.createElement('span');
+            price.className = 'tour-card__price';
+            price.textContent = formatPrice(tour.price);
+
+            const bookBtn = document.createElement('button');
+            bookBtn.type = 'button';
+            bookBtn.className = 'tour-card__btn';
+            bookBtn.textContent = 'Забронювати';
+            bookBtn.setAttribute('data-tour-id', tour.id);
+
+            footer.appendChild(price);
+            footer.appendChild(bookBtn);
+
+            card.appendChild(header);
+            card.appendChild(meta);
+            card.appendChild(description);
+            card.appendChild(footer);
+
+            tourCardsContainer.appendChild(card);
+        });
+    }
+
+    directionSelect.addEventListener('change', function () {
+        directionError.textContent = '';
+        filterTours();
+    });
+
+    priceRange.addEventListener('input', function () {
+        const currentValue = parseInt(priceRange.value, 10);
+        priceDisplay.textContent = formatPrice(currentValue);
+        filterTours();
+    });
+
+    resetBtn.addEventListener('click', function () {
+        directionSelect.value = 'all';
+        priceRange.value      = priceRange.max;
+        priceDisplay.textContent = formatPrice(parseInt(priceRange.max, 10));
+        directionError.textContent = '';
+        filterTours();
+    });
+
+    tourCardsContainer.addEventListener('click', function (event) {
+        const btn = event.target.closest('.tour-card__btn');
+        if (!btn) return;
+
+        const tourId   = parseInt(btn.getAttribute('data-tour-id'), 10);
+        const tour     = tours.find(function (t) { return t.id === tourId; });
+
+        if (!tour) return;
+
+        btn.textContent = '✓ Заброньовано!';
+        btn.classList.add('tour-card__btn--booked');
+        btn.disabled = true;
+
+        showBookingConfirmation(tour);
+    });
+
+    function showBookingConfirmation(tour) {
+        const existingMsg = document.getElementById('booking-confirmation');
+        if (existingMsg) {
+            existingMsg.remove();
+        }
+
+        const msg = document.createElement('div');
+        msg.id        = 'booking-confirmation';
+        msg.className = 'booking-confirmation';
+        msg.setAttribute('role', 'alert');
+        msg.setAttribute('aria-live', 'assertive');
+
+        const text = document.createElement('p');
+        text.textContent = '✅ Тур "' + tour.name + '" (' + formatPrice(tour.price) + ') успішно заброньовано!';
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type      = 'button';
+        closeBtn.className = 'booking-confirmation__close';
+        closeBtn.textContent = '×';
+
+        closeBtn.addEventListener('click', function () {
+            msg.remove();
+        });
+
+        msg.appendChild(text);
+        msg.appendChild(closeBtn);
+
+        const filterSection = document.getElementById('tour-filter');
+        filterSection.insertBefore(msg, filterSection.firstChild);
+
+        setTimeout(function () {
+            if (document.getElementById('booking-confirmation')) {
+                msg.remove();
+            }
+        }, 4000);
+    }
+
+    priceDisplay.textContent = formatPrice(parseInt(priceRange.max, 10));
+    filterTours();
+    
+    // ]]>
+  </script>
+</body>
+</html>
